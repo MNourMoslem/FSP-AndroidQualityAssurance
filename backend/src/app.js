@@ -39,7 +39,7 @@ function resolveCorsOrigin(origin, callback) {
 app.use(
   cors({
     origin: resolveCorsOrigin,
-    methods: ["GET", "POST", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
   })
 );

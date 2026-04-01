@@ -134,4 +134,51 @@ async function me(req, res, next) {
   }
 }
 
-module.exports = { register, login, me, refresh, logout };
+async function getProfile(req, res, next) {
+  try {
+    if (!isDbReady()) {
+      return res.status(503).json({ success: false, error: "Veritabanı bağlantısı hazır değil." });
+    }
+    const user = await User.findById(req.auth?.sub).lean();
+    if (!user) {
+      return res.status(404).json({ success: false, error: "Kullanıcı bulunamadı." });
+    }
+    return res.json({
+      success: true,
+      user: { id: String(user._id), name: user.name, email: user.email }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function updateProfile(req, res, next) {
+  try {
+    if (!isDbReady()) {
+      return res.status(503).json({ success: false, error: "Veritabanı bağlantısı hazır değil." });
+    }
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    if (!name || name.length < 2 || name.length > 120) {
+      return res.status(400).json({
+        success: false,
+        error: "Ad alanı 2-120 karakter aralığında olmalı."
+      });
+    }
+    const user = await User.findByIdAndUpdate(
+      req.auth?.sub,
+      { name },
+      { new: true, runValidators: true }
+    ).lean();
+    if (!user) {
+      return res.status(404).json({ success: false, error: "Kullanıcı bulunamadı." });
+    }
+    return res.json({
+      success: true,
+      user: { id: String(user._id), name: user.name, email: user.email }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+module.exports = { register, login, me, refresh, logout, getProfile, updateProfile };

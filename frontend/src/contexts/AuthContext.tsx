@@ -9,6 +9,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateUser: (user: AuthUser) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -60,6 +61,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     persistSession(res);
   }, []);
 
+  const updateUser = useCallback((updated: AuthUser) => {
+    localStorage.setItem(KEYS.USER, JSON.stringify(updated));
+    setUser(updated);
+  }, []);
+
   const logout = useCallback(async () => {
     const refreshToken = localStorage.getItem(KEYS.REFRESH_TOKEN);
     if (refreshToken) {
@@ -73,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

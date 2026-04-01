@@ -10,5 +10,7 @@ router.post("/login", authLimiter, authController.login);
 router.post("/refresh", authLimiter, authController.refresh);
 router.post("/logout", authLimiter, authController.logout);
 router.get("/me", requireAuth, authController.me);
+router.get("/profile", requireAuth, authController.getProfile);
+router.put("/profile", requireAuth, authController.updateProfile);
 
 module.exports = router;

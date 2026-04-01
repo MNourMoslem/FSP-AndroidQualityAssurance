@@ -179,6 +179,22 @@ function authHeader(): HeadersInit {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+export const profileApi = {
+  get() {
+    return request<{ success: boolean; user: AuthUser }>('/auth/profile', {
+      headers: { ...authHeader() },
+    });
+  },
+
+  update(data: { name: string }) {
+    return request<{ success: boolean; user: AuthUser }>('/auth/profile', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+      headers: { ...authHeader() },
+    });
+  },
+};
+
 export const analysisApi = {
   analyzeFromUpload(uploadId: string, projectName: string) {
     return request<AnalysisResult>('/analyze/from-upload', {
