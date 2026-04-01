@@ -6,6 +6,7 @@ const findingSchema = new mongoose.Schema(
     keyword: String,
     category: String,
     hierarchy: String,
+    code: { type: String, default: '' },
     report: String,
     report_structured: mongoose.Schema.Types.Mixed,
     ai_status: { type: String, enum: ["ok", "error"], default: "ok" },

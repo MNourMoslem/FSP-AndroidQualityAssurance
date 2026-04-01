@@ -59,6 +59,7 @@ async function runAnalysis({ code, userId, source = "manual_input", projectName 
         keyword: candidate.keyword,
         category: candidate.risk_category,
         hierarchy: candidate.hierarchy,
+        code: candidate.code ?? '',
         report: toMarkdownReport(aiResult.structured),
         report_structured: aiResult.structured,
         ai_status: "ok",
@@ -72,6 +73,7 @@ async function runAnalysis({ code, userId, source = "manual_input", projectName 
         keyword: candidate.keyword,
         category: candidate.risk_category,
         hierarchy: candidate.hierarchy,
+        code: candidate.code ?? '',
         report: "AI analizi alınamadı. Lütfen daha sonra tekrar deneyin.",
         report_structured: null,
         ai_status: "error",
@@ -84,12 +86,6 @@ async function runAnalysis({ code, userId, source = "manual_input", projectName 
   });
 
   const aiFailedCount = results.filter((item) => item.ai_status === "error").length;
-  if (aiFailedCount === results.length) {
-    const err = new Error("Yapay zeka servisinden analiz raporu alınamadı.");
-    err.statusCode = 502;
-    err.ai_error = results.find((item) => item.ai_status === "error")?.ai_error || null;
-    throw err;
-  }
 
   let analysisId = null;
   if (isDbReady() && userId) {

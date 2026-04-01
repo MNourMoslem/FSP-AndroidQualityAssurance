@@ -38,6 +38,7 @@ export interface Finding {
   keyword: string;
   category: string;
   hierarchy: string;
+  code?: string;
   report: string;
   report_structured: FindingStructured | null;
   ai_status: 'ok' | 'error';
