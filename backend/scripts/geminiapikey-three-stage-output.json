@@ -1,0 +1,121 @@
+{
+  "ast_analysis_output": {
+    "project": "C:/Users/gunay/AndroidStudioProjects/geminiapikey",
+    "file_count": 9,
+    "candidate_count": 3,
+    "candidates": [
+      {
+        "id": "FileInputStream-43",
+        "keyword": "FileInputStream",
+        "risk_category": "IO_AND_RESOURCE_RISK",
+        "code": "fun readFirstLine(path: String): String? {\n    val input = FileInputStream(path)\n    val reader = BufferedReader(InputStreamReader(input))\n    return reader.readLine()\n}",
+        "hierarchy": "function_declaration(readFirstLine) > statements > property_declaration",
+        "line": 43,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      },
+      {
+        "id": "BufferedReader-44",
+        "keyword": "BufferedReader",
+        "risk_category": "IO_AND_RESOURCE_RISK",
+        "code": "fun readFirstLine(path: String): String? {\n    val input = FileInputStream(path)\n    val reader = BufferedReader(InputStreamReader(input))\n    return reader.readLine()\n}",
+        "hierarchy": "function_declaration(readFirstLine) > statements > property_declaration",
+        "line": 44,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      },
+      {
+        "id": "Döngü_Kullanımı-48",
+        "keyword": "Döngü_Kullanımı",
+        "risk_category": "ENERGY_RESOURCE_RISK",
+        "code": "fun döngü(){\n    while (true) {\n        println(\"merhabaa\")\n    }\n}",
+        "hierarchy": "function_declaration(döngü) > statements > while_statement",
+        "line": 48,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      }
+    ]
+  },
+  "llm_input_payloads": [
+    {
+      "candidate_id": "FileInputStream-43",
+      "payload": {
+        "app_context": "Android Resource Guardian AI",
+        "output_target": "risk_detail_screen",
+        "hierarchy": "function_declaration(readFirstLine) > statements > property_declaration",
+        "risk_category": "IO_AND_RESOURCE_RISK",
+        "keyword": "FileInputStream",
+        "line": 43,
+        "logical_block": "fun readFirstLine(path: String): String? {\n    val input = FileInputStream(path)\n    val reader = BufferedReader(InputStreamReader(input))\n    return reader.readLine()\n}",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      }
+    },
+    {
+      "candidate_id": "BufferedReader-44",
+      "payload": {
+        "app_context": "Android Resource Guardian AI",
+        "output_target": "risk_detail_screen",
+        "hierarchy": "function_declaration(readFirstLine) > statements > property_declaration",
+        "risk_category": "IO_AND_RESOURCE_RISK",
+        "keyword": "BufferedReader",
+        "line": 44,
+        "logical_block": "fun readFirstLine(path: String): String? {\n    val input = FileInputStream(path)\n    val reader = BufferedReader(InputStreamReader(input))\n    return reader.readLine()\n}",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      }
+    },
+    {
+      "candidate_id": "Döngü_Kullanımı-48",
+      "payload": {
+        "app_context": "Android Resource Guardian AI",
+        "output_target": "risk_detail_screen",
+        "hierarchy": "function_declaration(döngü) > statements > while_statement",
+        "risk_category": "ENERGY_RESOURCE_RISK",
+        "keyword": "Döngü_Kullanımı",
+        "line": 48,
+        "logical_block": "fun döngü(){\n    while (true) {\n        println(\"merhabaa\")\n    }\n}",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\geminiapikey\\app\\src\\main\\java\\com\\tayyipgunay\\geminiapikey\\MainActivity.kt"
+      }
+    }
+  ],
+  "llm_output_responses": [
+    {
+      "candidate_id": "FileInputStream-43",
+      "status": "ok",
+      "structured": {
+        "detection": "Unclosed IO Resource",
+        "problem": "The `FileInputStream` and `BufferedReader` objects opened in the `readFirstLine` function are not explicitly closed. This leads to resource leaks.",
+        "impact": "Unclosed file streams consume valuable system resources, primarily file descriptors. Frequent calls to this function can exhaust the available file descriptors, leading to \"Too many open files\" errors, application crashes, and overall system instability. It can also prevent other processes from accessing the file if exclusive locks are held.",
+        "solution": "Utilize Kotlin's `use` extension function on `InputStream` and `Reader` objects. This function ensures that the resources are automatically closed when the block finishes, regardless of whether an exception occurred or not. This is the idiomatic and safest way to handle closeable resources in Kotlin.",
+        "severity": "Yüksek",
+        "suspicious_code": "    val input = FileInputStream(path)\n    val reader = BufferedReader(InputStreamReader(input))\n    return reader.readLine()",
+        "recommended_code": "    return FileInputStream(path).use { input ->\n        BufferedReader(InputStreamReader(input)).use { reader ->\n            reader.readLine()\n        }\n    }",
+        "confidence": 100
+      }
+    },
+    {
+      "candidate_id": "BufferedReader-44",
+      "status": "ok",
+      "structured": {
+        "detection": "Kaynak Sızıntısı: Kapatılmayan I/O Akışı",
+        "problem": "Kodda, oluşturulan 'FileInputStream' ve 'BufferedReader' nesneleri açık bırakılmıştır. Kaynaklar, okuma işlemi tamamlandıktan veya bir hata meydana geldikten sonra açıkça kapatılmamaktadır.",
+        "impact": "Açık bırakılan dosya akışları ve okuyucular, işletim sistemi üzerindeki dosya tanıtıcılarını (file descriptors) tüketir. Bu durum, uygulamanın bellek ve sistem kaynaklarını gereksiz yere kullanmasına, uzun vadede 'Too many open files' gibi hatalara veya uygulamanın kararsız çalışmasına neden olabilir. Özellikle sık dosya erişimi olan veya uzun süre çalışan uygulamalarda performans düşüşü, sistem yavaşlaması ve çökme riskini artırır.",
+        "solution": "Kotlin'in 'Closeable' arayüzünü uygulayan nesneler için sağladığı 'use' uzantı fonksiyonu kullanılarak kaynakların otomatik ve güvenli bir şekilde kapatılması sağlanmalıdır. 'use' fonksiyonu, hata durumlarında bile kaynağın kapatılmasını garanti eder.",
+        "severity": "Yüksek",
+        "suspicious_code": "val input = FileInputStream(path)\nval reader = BufferedReader(InputStreamReader(input))\nreturn reader.readLine()",
+        "recommended_code": "return FileInputStream(path).use { input ->\n    BufferedReader(InputStreamReader(input)).use { reader ->\n        reader.readLine()\n    }\n}",
+        "confidence": 100
+      }
+    },
+    {
+      "candidate_id": "Döngü_Kullanımı-48",
+      "status": "ok",
+      "structured": {
+        "detection": "Sonsuz Döngü (Infinite Loop)",
+        "problem": "`while (true)` koşulu, döngünün hiçbir zaman sonlanmamasına neden olur. Bu durum, uygulamanın ana iş parçacığında çalışması halinde tamamen donmasına ve cevap vermemesine yol açar.",
+        "impact": "Uygulama, sonsuz döngüde takılı kalarak donar (ANR - Application Not Responding hatası). Bu durum, CPU'nun %100 oranında sürekli kullanılmasına neden olarak cihazın aşırı ısınmasına, belleğin gereksiz yere tüketilmesine ve pil ömrünün çok hızlı bir şekilde tükenmesine yol açar. Kullanıcı deneyimi ölümcül derecede kötü etkilenir.",
+        "solution": "Döngülerin her zaman belirli bir sonlandırma koşulu içermesini sağlayın. Eğer bu döngü bir arka plan iş parçacığında kasıtlı olarak sürekli çalışacaksa bile, mutlaka iş parçacığını durduracak veya kaynakları serbest bırakacak bir mekanizma (örn. bir flag kontrolü veya job iptali) eklenmelidir. Mevcut durumda, ya döngüyü tamamen kaldırın ya da döngüyü sonlandıracak bir koşul ekleyin.",
+        "severity": "Ölümcül",
+        "suspicious_code": "    while (true) {\n        println(\"merhabaa\")\n    }",
+        "recommended_code": "    var iterationCount = 0\n    while (iterationCount < 10) { // Örneğin, döngüyü 10 kez çalıştır\n        println(\"merhabaa\")\n        iterationCount++\n    }\n    // Ya da eğer sadece bir kez yazdırmak isteniyorsa:\n    // println(\"merhabaa\")",
+        "confidence": 100
+      }
+    }
+  ]
+}

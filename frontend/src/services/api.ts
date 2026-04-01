@@ -1,0 +1,128 @@
+const API_BASE = 'http://localhost:3000/api';
+
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AuthResponse {
+  success: boolean;
+  accessToken: string;
+  refreshToken: string;
+  user: AuthUser;
+}
+
+export interface UploadResult {
+  success: boolean;
+  uploadId: string;
+  projectName: string;
+  totalFiles: number;
+  kotlinFiles: string[];
+  kotlinCount: number;
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options,
+  });
+
+  const data = await res.json();
+
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Bir hata oluştu.');
+  }
+
+  return data as T;
+}
+
+export const authApi = {
+  register(name: string, email: string, password: string) {
+    return request<AuthResponse>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password }),
+    });
+  },
+
+  login(email: string, password: string) {
+    return request<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+  },
+
+  refresh(refreshToken: string) {
+    return request<AuthResponse>('/auth/refresh', {
+      method: 'POST',
+      body: JSON.stringify({ refreshToken }),
+    });
+  },
+
+  logout(refreshToken: string) {
+    return request<{ success: boolean }>('/auth/logout', {
+      method: 'POST',
+      body: JSON.stringify({ refreshToken }),
+    });
+  },
+
+  me(accessToken: string) {
+    return request<{ success: boolean; user: AuthUser }>('/auth/me', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+  },
+};
+
+/**
+ * Upload a .zip file to the server with real upload-progress events.
+ * Uses XMLHttpRequest because the Fetch API does not expose upload progress.
+ */
+export function uploadZip(
+  file: File,
+  onProgress: (percent: number) => void,
+  signal?: AbortSignal
+): Promise<UploadResult> {
+  return new Promise((resolve, reject) => {
+    const token = localStorage.getItem('aq_access_token');
+    const xhr = new XMLHttpRequest();
+
+    xhr.upload.addEventListener('progress', (e) => {
+      if (e.lengthComputable) {
+        onProgress(Math.round((e.loaded / e.total) * 100));
+      }
+    });
+
+    xhr.addEventListener('load', () => {
+      try {
+        const data = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300 && data.success) {
+          resolve(data as UploadResult);
+        } else {
+          reject(new Error(data.error || 'Yükleme başarısız oldu.'));
+        }
+      } catch {
+        reject(new Error('Geçersiz sunucu yanıtı.'));
+      }
+    });
+
+    xhr.addEventListener('error', () =>
+      reject(new Error('Yükleme sırasında ağ hatası oluştu.'))
+    );
+    xhr.addEventListener('abort', () => reject(new Error('Upload cancelled')));
+    xhr.addEventListener('timeout', () =>
+      reject(new Error('Sunucu yanıt vermedi. Lütfen tekrar deneyin.'))
+    );
+
+    if (signal) {
+      signal.addEventListener('abort', () => xhr.abort());
+    }
+
+    const form = new FormData();
+    form.append('zipFile', file);
+
+    xhr.open('POST', `${API_BASE}/upload`);
+    xhr.timeout = 5 * 60 * 1000; // 5 minute timeout for large files
+    if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    xhr.send(form);
+  });
+}

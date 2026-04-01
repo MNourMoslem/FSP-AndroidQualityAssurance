@@ -1,0 +1,331 @@
+{
+  "ast_analysis": {
+    "project": "C:/Users/gunay/AndroidStudioProjects/CryptoTracker",
+    "file_count": 30,
+    "candidate_count": 14,
+    "by_category": {
+      "MEMORY_LEAK_RISK": 6,
+      "SECURITY_RISK": 3,
+      "BACKGROUND_TASK_RISK": 4,
+      "LIFECYCLE_RISK": 1
+    },
+    "candidates": [
+      {
+        "id": "@Singleton-20",
+        "keyword": "@Singleton",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 20,
+        "hierarchy": "object_declaration(AppModule) > function_declaration(provideCryptoAPI)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\dependencyinjection\\AppModule.kt"
+      },
+      {
+        "id": "@Singleton-30",
+        "keyword": "@Singleton",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 30,
+        "hierarchy": "object_declaration(AppModule) > function_declaration(provideCryptoRepository)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\dependencyinjection\\AppModule.kt"
+      },
+      {
+        "id": "API_KEY-19",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 19,
+        "hierarchy": "class_declaration(CryptoAPI) > function_declaration(getCryptoList)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\remote\\CryptoAPI.kt"
+      },
+      {
+        "id": "API_KEY-26",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 26,
+        "hierarchy": "class_declaration(CryptoAPI) > function_declaration(getCryptoDetails)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\remote\\CryptoAPI.kt"
+      },
+      {
+        "id": "Context-116",
+        "keyword": "Context",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 116,
+        "hierarchy": "class_declaration(MainActivity) > function_declaration(createNotificationChannel) > statements > statements > property_declaration",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\MainActivity.kt"
+      },
+      {
+        "id": "View-18",
+        "keyword": "View",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 18,
+        "hierarchy": "class_declaration(CryptoDetailViewModel)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt"
+      },
+      {
+        "id": "MutableStateFlow-24",
+        "keyword": "MutableStateFlow",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 24,
+        "hierarchy": "class_declaration(CryptoDetailViewModel) > property_declaration",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt"
+      },
+      {
+        "id": "launch-34",
+        "keyword": "launch",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 34,
+        "hierarchy": "class_declaration(CryptoDetailViewModel) > function_declaration(getCryptoDetails) > statements",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt"
+      },
+      {
+        "id": "LaunchedEffect-57",
+        "keyword": "LaunchedEffect",
+        "risk_category": "LIFECYCLE_RISK",
+        "line": 57,
+        "hierarchy": "function_declaration(CryptoDetailScreen) > statements",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\views\\CryptoDetailsScreen.kt"
+      },
+      {
+        "id": "View-19",
+        "keyword": "View",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 19,
+        "hierarchy": "class_declaration(CryptoViewModel)",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt"
+      },
+      {
+        "id": "MutableStateFlow-22",
+        "keyword": "MutableStateFlow",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 22,
+        "hierarchy": "class_declaration(CryptoViewModel) > property_declaration",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt"
+      },
+      {
+        "id": "launch-36",
+        "keyword": "launch",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 36,
+        "hierarchy": "class_declaration(CryptoViewModel) > function_declaration(getCryptoList) > statements",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt"
+      },
+      {
+        "id": "Context-41",
+        "keyword": "Context",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 41,
+        "hierarchy": "class_declaration(FirebaseNotificationService) > function_declaration(sendNotification) > statements > property_declaration",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\service\\FirebaseNotificationService.kt"
+      },
+      {
+        "id": "API_KEY-6",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 6,
+        "hierarchy": "Global_Context",
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\util\\Constants.kt"
+      }
+    ]
+  },
+  "llm_analysis": {
+    "project": "C:/Users/gunay/AndroidStudioProjects/CryptoTracker",
+    "llm_attempt_count": 14,
+    "llm_success_count": 14,
+    "llm_error_count": 0,
+    "llm_results": [
+      {
+        "candidate_id": "@Singleton-20",
+        "status": "ok",
+        "keyword": "@Singleton",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 20,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\dependencyinjection\\AppModule.kt",
+        "detection": "Risk Bulunmadı",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz. `@Singleton` anotasyonu, `CryptoAPI` örneğinin uygulama ömrü boyunca tek bir kez oluşturulmasını ve kullanılmasını sağlar. Bu, bağımlılık enjeksiyonunda yaygın ve beklenen bir davranıştır, b...",
+        "impact": "Etki bilgisi bulunamadı.",
+        "solution": "Çözüm bilgisi bulunamadı."
+      },
+      {
+        "candidate_id": "@Singleton-30",
+        "status": "ok",
+        "keyword": "@Singleton",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 30,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\dependencyinjection\\AppModule.kt",
+        "detection": "Risk Bulunmadı: Kod temiz.",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz.",
+        "impact": "Etki bilgisi bulunamadı.",
+        "solution": "Çözüm bilgisi bulunamadı."
+      },
+      {
+        "candidate_id": "API_KEY-19",
+        "status": "ok",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 19,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\remote\\CryptoAPI.kt",
+        "detection": "API Anahtarının URL Parametresi Olarak Açıkta Kalması",
+        "severity": "Yüksek",
+        "confidence": 100,
+        "problem": "`getCryptoList` fonksiyonunda `@Query(\"x_cg_demo_api_key\") apikey: String = Constants.API_KEY` tanımı, API anahtarının doğrudan URL sorgu parametresi olarak atanmasına ve `Constants.API_KEY` gibi sabit bir değerden ge...",
+        "impact": "URL'ler genellikle sunucu günlüklerinde, proxy'lerde ve ağ izleme araçlarında kaydedilir. API anahtarının URL'de açıkta kalması, anahtarın kolayca ele geçirilmesine ve kötü niyetli kişiler tarafından kötüye kullanılma...",
+        "solution": "1. **Backend Proxy Kullanımı:** API anahtarını doğrudan mobil uygulamadan göndermek yerine, tüm API isteklerini güvenli bir backend sunucu üzerinden yönlendirin. Backend, anahtarı güvenli bir şekilde ekleyerek üçüncü ..."
+      },
+      {
+        "candidate_id": "API_KEY-26",
+        "status": "ok",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 26,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\data\\remote\\CryptoAPI.kt",
+        "detection": "API Anahtarı Sorgu Parametresiyle İfşa",
+        "severity": "Yüksek",
+        "confidence": 95,
+        "problem": "API anahtarı, HTTP isteğinin URL'sinde bir sorgu parametresi olarak doğrudan gönderilmektedir.",
+        "impact": "Bu durum, API anahtarının sunucu günlüklerinde, proxy'ler tarafından, ağ trafiği izlemede veya tarayıcı geçmişinde (eğer varsa) açığa çıkmasına neden olabilir. Kötü niyetli aktörler bu anahtarı ele geçirerek API kotas...",
+        "solution": "API anahtarını doğrudan URL'de sorgu parametresi olarak göndermek yerine, bir Retrofit OkHttpClient Interceptor kullanarak HTTP istek başlığına (örn: 'X-API-Key' veya 'Authorization') eklenmelidir. Bu, anahtarın URL'd..."
+      },
+      {
+        "candidate_id": "Context-116",
+        "status": "ok",
+        "keyword": "Context",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 116,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\MainActivity.kt",
+        "detection": "Risk Bulunmadı",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz. `createNotificationChannel` fonksiyonunda `getSystemService(Context.NOTIFICATION_SERVICE)` çağrımı, `Activity` (MainActivity) bağlamında doğru şekilde kullanılmaktadır. `NotificationManager`...",
+        "impact": "Etki bilgisi bulunamadı.",
+        "solution": "Çözüm bilgisi bulunamadı."
+      },
+      {
+        "candidate_id": "View-18",
+        "status": "ok",
+        "keyword": "View",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 18,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt",
+        "detection": "Risk Bulunmadı",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz.",
+        "impact": "Etki bilgisi bulunamadı.",
+        "solution": "Çözüm bilgisi bulunamadı."
+      },
+      {
+        "candidate_id": "MutableStateFlow-24",
+        "status": "ok",
+        "keyword": "MutableStateFlow",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 24,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt",
+        "detection": "Gereksiz Null Olmayan Doğrulama veya Potansiyel NullPointerException",
+        "severity": "Orta",
+        "confidence": 90,
+        "problem": "`Resource.Success` dalında `resource.data!!` kullanılarak verilere erişilmektedir. `Resource.Success` genellikle verinin null olmadığını garanti etse de, `!!` operatörünü kullanmak, `Resource.Success` sınıfının kendis...",
+        "impact": "Eğer `resource.data` gerçekten null olamaz ise, etki minimaldir: küçük bir kod tekrarı ve hafif azalan okunabilirlik. Ancak, `Resource.Success` örneğinde `resource.data`'nın null olabileceği herhangi bir senaryo varsa...",
+        "solution": "Eğer `Resource.Success`, verinin her zaman null olamayacağını garanti edecek şekilde tasarlanmışsa (örn: `data class Success<T>(val data: T)`), `!!` operatörünü kaldırın ve `resource.data`'ya doğrudan erişin. Eğer bir..."
+      },
+      {
+        "candidate_id": "launch-34",
+        "status": "ok",
+        "keyword": "launch",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 34,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\CryptoDetailViewModel.kt",
+        "detection": "NullPointer Potansiyeli ('!!' kullanımı)",
+        "severity": "Yüksek",
+        "confidence": 95,
+        "problem": "`Resource.Success` durumunda `resource.data!!` ile null olmayan varsayımı yapılıyor. Eğer `resource.data` beklenmedik bir şekilde null gelirse, bu durum bir `NullPointerException` (NPE) hatasına yol açacaktır.",
+        "impact": "Uygulamanın çalışma zamanında beklenmedik şekilde çökmesine (crash) neden olabilir, bu da kullanıcı deneyimini olumsuz etkiler ve uygulamanın güvenilirliğini azaltır.",
+        "solution": "`!!` operatörü yerine, null değeri güvenli bir şekilde ele almak için null-safe çağrılar veya Elvis operatörü (`?:`) kullanılmalıdır. `cryptoDetail`'in hata durumunda `emptyList()` alabildiği göz önüne alındığında, `r..."
+      },
+      {
+        "candidate_id": "LaunchedEffect-57",
+        "status": "ok",
+        "keyword": "LaunchedEffect",
+        "risk_category": "LIFECYCLE_RISK",
+        "line": 57,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptodetails\\views\\CryptoDetailsScreen.kt",
+        "detection": "Risk Bulunmadı: Kod temiz.",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Verilen kod bloğundaki `LaunchedEffect` kullanımı ve ilişkili lifecycle yönetimi doğru yapılmıştır. `LaunchedEffect`, `id` bağımlılığına göre tetiklenmekte ve bu, kripto detaylarının sadece ID değiştiğinde veya compos...",
+        "impact": "Uygulamanın performansına, belleğine veya güvenliğine olumsuz bir etkisi bulunmamaktadır. `LaunchedEffect`'in doğru kullanımı sayesinde, veri çekme işlemleri Composable'ın yaşam döngüsüne uygun olarak yönetilmekte, bu...",
+        "solution": "Herhangi bir düzeltme önerisi bulunmamaktadır."
+      },
+      {
+        "candidate_id": "View-19",
+        "status": "ok",
+        "keyword": "View",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 19,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt",
+        "detection": "Önceki İşlem İptal Edilmeden Yeni Coroutine Başlatma",
+        "severity": "Orta",
+        "confidence": 90,
+        "problem": "`getCryptoList` fonksiyonu tekrar çağrıldığında, daha önce başlatılmış olan `job` (Coroutine) iptal edilmeden yeni bir coroutine başlatılıyor. Bu durum, aynı görevi yapan birden fazla ağ isteğinin veya veri işleme ope...",
+        "impact": "Bu durum, özellikle kullanıcı arayüzünde hızlı gezinme veya yenileme işlemleri gibi durumlarda gereksiz kaynak tüketimine yol açar. Birden fazla ağ isteği, sunucuya yük bindirmenin yanı sıra, uygulamanın ağ bant geniş...",
+        "solution": "`getCryptoList` fonksiyonunun başında, varolan `job`'ı iptal ederek yalnızca en son başlatılan işlemin aktif olmasını sağlayabilirsiniz. Bu, kaynak israfını önler ve bellek kullanımını optimize eder."
+      },
+      {
+        "candidate_id": "MutableStateFlow-22",
+        "status": "ok",
+        "keyword": "MutableStateFlow",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 22,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt",
+        "detection": "Eşzamanlı Coroutine Başlatma ve İptal Eksikliği",
+        "severity": "Yüksek",
+        "confidence": 95,
+        "problem": "CryptoViewModel içerisinde 'getCryptoList' fonksiyonu birden fazla çağrıldığında, önceki coroutine iptal edilmeden yeni bir coroutine başlatılıyor. 'job' değişkeni her çağrıda yeni bir Job nesnesine atanır, ancak önce...",
+        "impact": "Birden fazla arka plan görevinin (API çağrısı) aynı anda çalışmasına neden olabilir. Bu durum, gereksiz ağ istekleri gönderilmesine, sunucu yükünün artmasına, cihazın gereksiz yere güç tüketmesine ve bellek kullanması...",
+        "solution": "Yeni bir 'getCryptoList' işlemi başlatılmadan önce, devam eden bir iş varsa 'job?.cancel()' çağrısı ile iptal edilmelidir. Bu, aynı anda yalnızca bir veri çekme işleminin aktif olmasını sağlar ve yarış koşullarını önl..."
+      },
+      {
+        "candidate_id": "launch-36",
+        "status": "ok",
+        "keyword": "launch",
+        "risk_category": "BACKGROUND_TASK_RISK",
+        "line": 36,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\presentation\\cryptolist\\CryptoViewModel.kt",
+        "detection": "Temiz Kod Tespiti",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz.",
+        "impact": "Etki bilgisi bulunamadı.",
+        "solution": "Çözüm bilgisi bulunamadı."
+      },
+      {
+        "candidate_id": "Context-41",
+        "status": "ok",
+        "keyword": "Context",
+        "risk_category": "MEMORY_LEAK_RISK",
+        "line": 41,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\service\\FirebaseNotificationService.kt",
+        "detection": "Risk Bulunmadı: Kod temiz.",
+        "severity": "Düşük",
+        "confidence": 100,
+        "problem": "Risk Bulunmadı: Kod temiz. Sağlanan kod bloğunda, 'this' anahtar kelimesi FirebaseNotificationService sınıfının bir örneğini (yani bir Service Context'i) temsil etmektedir. Bu bağlam, Intent, PendingIntent ve Notifica...",
+        "impact": "Yok. Kod, Android bağlam yönetimi en iyi uygulamalarına uygun olduğundan, performans, bellek veya güvenlik üzerinde olumsuz bir etkisi bulunmamaktadır.",
+        "solution": "Çözüm gerektirmiyor. Kod temizdir ve doğru bir şekilde uygulanmıştır."
+      },
+      {
+        "candidate_id": "API_KEY-6",
+        "status": "ok",
+        "keyword": "API_KEY",
+        "risk_category": "SECURITY_RISK",
+        "line": 6,
+        "source_file": "C:\\Users\\gunay\\AndroidStudioProjects\\CryptoTracker\\app\\src\\main\\java\\com\\tayyipgunay\\cryptotracker\\util\\Constants.kt",
+        "detection": "API Anahtarının Koda Sabitlenmesi",
+        "severity": "Yüksek",
+        "confidence": 100,
+        "problem": "API anahtarı, 'const val' olarak Kotlin koduna sabitlenmiştir. Bu, anahtarın doğrudan APK dosyasına derleneceği ve tersine mühendislik ile kolayca çıkarılabileceği anlamına gelir.",
+        "impact": "Bu durum ciddi bir güvenlik riski oluşturur. Kötü niyetli kişiler, uygulamayı tersine mühendislik yaparak API anahtarını elde edebilirler. Bu, yetkisiz API kullanımına, hizmet kotalarının aşılmasına, veri ihlallerine ...",
+        "solution": "API anahtarlarını, kaynak koddan ayrı ve güvenli bir şekilde saklayın. En iyi uygulama, anahtarı 'local.properties' dosyasına koymak (ve '.gitignore' ile kaynak kontrolünden hariç tutmak) ve ardından 'build.gradle' do..."
+      }
+    ]
+  }
+}
