@@ -34,7 +34,7 @@ async function mapWithConcurrency(items, concurrency, worker) {
   return results;
 }
 
-async function runAnalysis({ code, userId, source = "manual_input" }) {
+async function runAnalysis({ code, userId, source = "manual_input", projectName = "" }) {
   if (!isAiConfigured()) {
     const error = new Error("Yapay zeka servisi hazır değil: GEMINI_API_KEY tanımlı değil.");
     error.statusCode = 503;
@@ -96,6 +96,7 @@ async function runAnalysis({ code, userId, source = "manual_input" }) {
     const saved = await Analysis.create({
       userId,
       source,
+      projectName,
       inputSize: code.length,
       candidateCount: candidates.length,
       truncated: candidates.length > limitedCandidates.length,

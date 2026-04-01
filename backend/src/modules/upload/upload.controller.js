@@ -1,4 +1,18 @@
+const fs = require("fs");
 const { extractZip } = require("./upload.service");
+
+// ZIP files start with PK magic bytes (0x50 0x4B)
+function isValidZip(filePath) {
+  try {
+    const fd = fs.openSync(filePath, "r");
+    const buf = Buffer.alloc(4);
+    fs.readSync(fd, buf, 0, 4, 0);
+    fs.closeSync(fd);
+    return buf[0] === 0x50 && buf[1] === 0x4B;
+  } catch (_) {
+    return false;
+  }
+}
 
 async function uploadZip(req, res, next) {
   try {
@@ -6,6 +20,14 @@ async function uploadZip(req, res, next) {
       return res.status(400).json({
         success: false,
         error: 'No file received. Send a .zip file as the "zipFile" field.',
+      });
+    }
+
+    if (!isValidZip(req.file.path)) {
+      try { fs.unlinkSync(req.file.path); } catch (_) { /* ignore */ }
+      return res.status(400).json({
+        success: false,
+        error: "Uploaded file is not a valid ZIP archive.",
       });
     }
 

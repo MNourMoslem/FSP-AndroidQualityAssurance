@@ -18,6 +18,7 @@ const analysisSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     source: { type: String, default: "manual_input" },
+    projectName: { type: String, default: "" },
     inputSize: { type: Number, required: true },
     candidateCount: { type: Number, required: true },
     truncated: { type: Boolean, default: false },

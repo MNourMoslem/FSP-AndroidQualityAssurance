@@ -22,10 +22,56 @@ export interface UploadResult {
   kotlinCount: number;
 }
 
+export interface FindingStructured {
+  detection: string;
+  problem: string;
+  impact: string;
+  solution: string;
+  severity: 'Düşük' | 'Orta' | 'Yüksek' | 'Ölümcül' | 'Bilinmiyor';
+  suspicious_code: string;
+  recommended_code: string;
+  confidence: number;
+}
+
+export interface Finding {
+  line: number;
+  keyword: string;
+  category: string;
+  hierarchy: string;
+  report: string;
+  report_structured: FindingStructured | null;
+  ai_status: 'ok' | 'error';
+  ai_error: { code: string; message: string } | null;
+}
+
+export interface AnalysisResult {
+  success: boolean;
+  count: number;
+  candidate_count: number;
+  truncated: boolean;
+  ai_failed_count: number;
+  analysis_id: string | null;
+  results: Finding[];
+}
+
+export interface AnalysisRecord {
+  _id: string;
+  userId: string;
+  source: string;
+  projectName: string;
+  inputSize: number;
+  candidateCount: number;
+  truncated: boolean;
+  aiFailedCount: number;
+  findings: Finding[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
+    headers: { 'Content-Type': 'application/json', ...options.headers },
   });
 
   const data = await res.json();
@@ -126,3 +172,25 @@ export function uploadZip(
     xhr.send(form);
   });
 }
+
+function authHeader(): HeadersInit {
+  const token = localStorage.getItem('aq_access_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export const analysisApi = {
+  analyzeFromUpload(uploadId: string, projectName: string) {
+    return request<AnalysisResult>('/analyze/from-upload', {
+      method: 'POST',
+      body: JSON.stringify({ uploadId, projectName }),
+      headers: { ...authHeader() },
+    });
+  },
+
+  listMyAnalyses() {
+    return request<{ success: boolean; count: number; analyses: AnalysisRecord[] }>(
+      '/analyses/me',
+      { headers: { ...authHeader() } }
+    );
+  },
+};

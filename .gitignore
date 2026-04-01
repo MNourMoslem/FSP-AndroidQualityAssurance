@@ -25,3 +25,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# QA test scripts (contain test credentials, not for version control)
+qa-tests/
+
+uploads/
